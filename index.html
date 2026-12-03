@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一杯拿鐵 A Latte</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+KR:wght@300;400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500&display=swap');
+
+    :root {
+      --bg-canvas: #EFECE6;
+      --bg-hover: rgba(53, 65, 67, 0.045);
+      --bg-input: rgba(255, 255, 255, 0.45);
+      --line: rgba(53, 65, 67, 0.13);
+      --line-strong: rgba(53, 65, 67, 0.28);
+      --ink-title: #354143;
+      --ink-body: #4A5557;
+      --ink-muted: #7C8789;
+      --accent: #7E8D85;
+      --accent-dark: #63736B;
+      --accent-text: #FAF9F6;
+      --font-serif-zh: 'Noto Serif TC', Georgia, serif;
+      --font-serif-en: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Noto Sans TC', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    .font-serif-zh { font-family: var(--font-serif-zh); }
+    .font-serif-en { font-family: var(--font-serif-en); }
+    .font-kr { font-family: 'Noto Sans KR', 'Noto Sans TC', sans-serif; }
+
+    .hairline-t { border-top: 1px solid var(--line); }
+    .hairline-b { border-bottom: 1px solid var(--line); }
+    .hairline { border: 1px solid var(--line); }
+
+    .tag-link {
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+
+    .tag-link:hover {
+      color: var(--ink-title);
+      background: var(--bg-hover);
+    }
+
+    .tag-link.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn-flat-accent {
+      background: var(--accent);
+      color: var(--accent-text);
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-flat-accent:hover { background: var(--accent-dark); }
+
+    .btn-flat-line {
+      background: transparent;
+      color: var(--ink-title);
+      border: 1px solid var(--line-strong);
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-flat-line:hover { background: var(--bg-hover); }
+
+    .input-flat {
+      background: var(--bg-input);
+      border: 1px solid var(--line);
+      color: var(--ink-title);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .input-flat::placeholder { color: var(--ink-muted); }
+
+    .input-flat:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .menu-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.25s ease, opacity 0.2s ease;
+    }
+
+    .menu-drawer.open {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    .menu-item-btn {
+      color: var(--ink-title);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .menu-item-btn:hover,
+    .menu-item-btn.active {
+      background: var(--bg-hover);
+      color: var(--accent-dark);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+    }
+
+    .cover-tone-1 { background: #DCE2E6; color: #354143; }
+    .cover-tone-2 { background: #E4DACF; color: #3D3731; }
+    .cover-tone-3 { background: #D8E0DC; color: #33403B; }
+    .cover-tone-4 { background: #DFE2E1; color: #354143; }
+
+    .cover-frame {
+      box-shadow: 0 6px 18px -10px rgba(53, 65, 67, 0.32);
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- 頂部品牌標題區 -->
+  <header>
+    <div class="max-w-xl mx-auto px-5 pt-11 pb-8 text-center">
+      <button id="brandHomeBtn" type="button" class="inline-block text-center cursor-pointer focus:outline-none group">
+        <h1 class="font-serif-zh text-2xl sm:text-[26px] font-normal tracking-[0.34em] pl-[0.34em] transition-opacity group-hover:opacity-70" style="color: var(--ink-title);">
+          一杯拿鐵
+        </h1>
+        <p class="font-serif-en text-base sm:text-lg tracking-[0.22em] pl-[0.22em] mt-1.5" style="color: var(--ink-muted);">
+          A Latte
+        </p>
+      </button>
+    </div>
+
+    <!-- 中央細線 MENU 列 -->
+    <nav class="hairline-t hairline-b" aria-label="主導覽選單">
+      <div class="max-w-xl mx-auto">
+        <button id="menuToggleBtn" type="button" class="w-full py-3 px-4 flex items-center justify-center gap-2 text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" aria-expanded="false" aria-controls="menuDrawer">
+          <span>MENU</span>
+          <i data-lucide="menu" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <div id="menuDrawer" class="menu-drawer">
+          <div class="flex flex-col text-center hairline-t">
+            <button type="button" class="menu-item-btn py-3 text-xs tracking-[0.22em] cursor-pointer" data-nav="search">
+              搜尋小說
+            </button>
+            <button type="button" class="menu-item-btn py-3 text-xs tracking-[0.22em] cursor-pointer" data-nav="catalog">
+              全場書單
+            </button>
+            <button type="button" class="menu-item-btn py-3 text-xs tracking-[0.22em] cursor-pointer" data-nav="shop">
+              收藏全本
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-xl mx-auto px-5 py-9 sm:py-11">
+
+    <!-- ==================== 視圖 1：首頁（每日推薦 + 標籤找書） ==================== -->
+    <section id="viewHome" class="space-y-11">
+      <div>
+        <div class="text-center mb-6">
+          <p class="font-serif-en text-[11px] uppercase tracking-[0.26em]" style="color: var(--ink-muted);">Daily Recommendation</p>
+          <h2 class="font-serif-zh text-base font-normal tracking-[0.26em] pl-[0.26em] mt-0.5" style="color: var(--ink-title);">每日推薦</h2>
+        </div>
+
+        <div id="carouselWrapper" class="relative">
+          <div id="carouselViewport" class="overflow-hidden touch-pan-y">
+            <div id="carouselTrack" class="carousel-track"></div>
+          </div>
+
+          <button id="carouselPrevBtn" type="button" class="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center cursor-pointer transition-opacity opacity-50 hover:opacity-100" style="color: var(--ink-title);" aria-label="上一本推薦小說">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="carouselNextBtn" type="button" class="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center cursor-pointer transition-opacity opacity-50 hover:opacity-100" style="color: var(--ink-title);" aria-label="下一本推薦小說">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+
+          <div id="carouselDots" class="flex items-center justify-center gap-2 mt-5"></div>
+        </div>
+      </div>
+
+      <div class="pt-8 hairline-t">
+        <div class="flex items-baseline justify-between mb-4">
+          <h3 class="font-serif-zh text-sm font-normal tracking-[0.2em]" style="color: var(--ink-title);">依標籤找書</h3>
+          <button type="button" data-nav="search" class="text-[11px] tracking-wider hover:underline cursor-pointer" style="color: var(--ink-muted);">進階搜尋 →</button>
+        </div>
+        <div id="homeTagCloud" class="flex flex-wrap gap-x-1 gap-y-1.5"></div>
+      </div>
+
+      <div class="pt-8 hairline-t text-center space-y-4">
+        <p class="text-xs tracking-wider" style="color: var(--ink-muted);">
+          目前已收錄 <span id="homeNovelCount" style="color: var(--ink-title);">0</span> 部韓國翻譯小說
+        </p>
+        <div class="flex items-center justify-center gap-3">
+          <button type="button" data-nav="catalog" class="btn-flat-accent px-5 py-1.5 rounded-full text-xs tracking-[0.16em] cursor-pointer">
+            全場書單
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 2：搜尋小說 ==================== -->
+    <section id="viewSearch" class="hidden space-y-6">
+      <div class="text-center mb-2">
+        <p class="font-serif-en text-[11px] uppercase tracking-[0.26em]" style="color: var(--ink-muted);">Search &amp; Tags</p>
+        <h2 class="font-serif-zh text-base font-normal tracking-[0.26em] pl-[0.26em] mt-0.5" style="color: var(--ink-title);">搜尋小說</h2>
+      </div>
+
+      <div class="space-y-4 pb-6 hairline-b">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--ink-muted);"></i>
+          <input id="novelSearchInput" type="text" placeholder="輸入書名或關鍵字" class="input-flat w-full pl-9 pr-8 py-2 rounded-lg text-xs" autocomplete="off">
+          <button id="clearNovelSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 cursor-pointer" style="color: var(--ink-muted);" aria-label="清除搜尋">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <i data-lucide="hash" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--ink-muted);"></i>
+            <input id="tagSearchInput" type="text" placeholder="搜尋標籤" class="input-flat w-full pl-8 pr-3 py-1.5 rounded-lg text-xs" autocomplete="off">
+          </div>
+          <div class="inline-flex rounded-lg p-0.5 hairline text-[11px] shrink-0">
+            <button id="tagModeAndBtn" type="button" class="px-2.5 py-1 rounded-md cursor-pointer transition-colors">同時符合</button>
+            <button id="tagModeOrBtn" type="button" class="px-2.5 py-1 rounded-md cursor-pointer transition-colors">符合任一</button>
+          </div>
+        </div>
+
+        <div id="activeFiltersBar" class="hidden flex items-center gap-1.5 flex-wrap py-1 text-[11px]">
+          <span style="color: var(--ink-muted);">已選：</span>
+          <div id="activeTagsList" class="flex items-center gap-1.5 flex-wrap"></div>
+          <button id="clearAllFiltersBtn" type="button" class="ml-auto text-[11px] underline cursor-pointer" style="color: var(--ink-muted);">清除全部</button>
+        </div>
+
+        <div id="searchTagCloud" class="flex flex-wrap gap-x-1 gap-y-1.5"></div>
+      </div>
+
+      <p id="searchResultSummary" class="text-[11px] tracking-wider" style="color: var(--ink-muted);"></p>
+      <div id="searchResultsList"></div>
+      <div id="searchEmptyState" class="hidden py-10 text-center space-y-2.5">
+        <p class="font-serif-zh text-sm" style="color: var(--ink-title);">找不到符合條件的小說</p>
+        <p class="text-xs" style="color: var(--ink-muted);">試著換個關鍵字，或清除篩選條件。</p>
+        <button id="resetSearchEmptyBtn" type="button" class="btn-flat-line px-4 py-1.5 rounded-full text-xs cursor-pointer">重設篩選</button>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 3：全場書單 ==================== -->
+    <section id="viewCatalog" class="hidden space-y-6">
+      <div class="text-center">
+        <p class="font-serif-en text-[11px] uppercase tracking-[0.26em]" style="color: var(--ink-muted);">Full Catalog</p>
+        <h2 class="font-serif-zh text-base font-normal tracking-[0.26em] pl-[0.26em] mt-0.5" style="color: var(--ink-title);">全場書單</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 hairline-b">
+        <div class="flex items-center gap-1 flex-wrap text-xs">
+          <button type="button" class="cat-filter-btn tag-link active text-[11px] cursor-pointer" data-cat="ALL">全部</button>
+          <button type="button" class="cat-filter-btn tag-link text-[11px] cursor-pointer" data-cat="歐風奇幻">歐風奇幻</button>
+          <button type="button" class="cat-filter-btn tag-link text-[11px] cursor-pointer" data-cat="現代言情">現代言情</button>
+        </div>
+        <select id="catalogSortSelect" class="input-flat px-2.5 py-1 rounded-lg text-[11px] cursor-pointer" aria-label="書單排序">
+          <option value="default">編號順序</option>
+          <option value="newest">最新上架</option>
+          <option value="title">書名排序</option>
+        </select>
+      </div>
+
+      <div id="catalogList"></div>
+    </section>
+
+    <!-- ==================== 視圖 4：單本小說專屬頁面 ==================== -->
+    <section id="viewBook" class="hidden space-y-6">
+      <div class="flex items-center justify-between pb-3 hairline-b">
+        <button id="bookBackBtn" type="button" class="text-xs inline-flex items-center gap-1 cursor-pointer hover:underline" style="color: var(--ink-muted);">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span id="bookBackLabel">返回</span>
+        </button>
+      </div>
+
+      <article id="bookPageContent"></article>
+    </section>
+
+    <!-- ==================== 視圖 5：收藏全本（頭貼與雙平台入口） ==================== -->
+    <section id="viewShop" class="hidden py-6">
+      <div class="flex flex-col items-center text-center max-w-sm mx-auto space-y-6">
+        <div class="text-center">
+          <p class="font-serif-en text-[11px] uppercase tracking-[0.26em]" style="color: var(--ink-muted);">Full Collection</p>
+          <h2 class="font-serif-zh text-base font-normal tracking-[0.26em] pl-[0.26em] mt-0.5" style="color: var(--ink-title);">收藏全本</h2>
+        </div>
+
+        <!-- 圓形賣場頭貼 -->
+        <div class="w-32 h-32 rounded-full overflow-hidden hairline cover-frame">
+          <img src="covers/avatar.jpg" alt="一杯拿鐵 A Latte" class="w-full h-full object-cover">
+        </div>
+
+        <!-- 兩行小字入口 -->
+        <div class="flex flex-col items-center space-y-3.5 pt-2">
+          <a href="https://tw.shp.ee/zGseYJ9R" target="_blank" rel="noopener noreferrer" class="text-xs tracking-[0.18em] pb-1 hairline-b transition-opacity hover:opacity-65" style="color: var(--ink-title);">
+            前往蝦皮書屋 →
+          </a>
+          <a href="https://www.ruten.com.tw/store/p0970162900710/" target="_blank" rel="noopener noreferrer" class="text-xs tracking-[0.18em] pb-1 hairline-b transition-opacity hover:opacity-65" style="color: var(--ink-title);">
+            前往露天書屋 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 極簡頁尾 -->
+  <footer class="max-w-xl mx-auto px-5 py-8 mt-6 hairline-t text-center">
+    <p class="font-serif-zh text-xs tracking-[0.26em]" style="color: var(--ink-muted);">一杯拿鐵 · A Latte</p>
+  </footer>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 px-4 py-1.5 rounded-full text-xs" style="background: var(--ink-title); color: #FAF9F6;">
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    /* =====================================================================
+       書單資料區（共 45 本，日後新增或修改小說可直接編輯此處）
+       ===================================================================== */
+    const NOVELS = [
+  {
+    "id": "001",
+    "title": "哭吧，祈求也沒關係",
+    "aliases": "哭吧乞求也沒關係 哭吧祈禱也沒關係 哭吧祈求更好",
+    "koreanTitle": "울어 봐, 빌어도 좋고",
+    "genre": "歐風奇幻",
+    "featured": true,
+    "tags": [
+      "歐風奇幻",
+      "強制愛",
+      "虐戀",
+      "追妻火葬場"
+    ],
+    "synopsis": "阿爾維斯的年輕主人、美麗鳥兒的屠殺者「馬提亞司·馮·赫勒哈爾特」，與動搖、摧毀他完美人生的美麗鳥兒「蕾伊拉·樂維琳」。兩人在阿爾維斯這個成為鳥籠的天堂森林裡展開一段關於愛、憎恨、寬恕與和解的耀眼故事。",
+    "trialUrl": "https://drive.google.com/file/d/1HRaXvGvHvteMOY3mEY3OK9xYHQoKsieD/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/001.jpg"
+  },
+  {
+    "id": "002",
+    "title": "這場婚姻注定凋零",
+    "aliases": "這場婚姻注定失敗 這場婚姻反正會毀掉 破碎的戒指",
+    "koreanTitle": "이 결혼은 어차피 망하게 되어 있다",
+    "genre": "歐風奇幻",
+    "featured": true,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "先婚後愛",
+      "雙向救贖"
+    ],
+    "synopsis": "六歲那年，伊尼絲用手一指，卡賽爾的人生從此天翻地覆。面對一個連「一輩子」是多久都不曉得的同齡小孩，她卻和他許下了終生。為了盡情享受即將被奪走的自由，卡賽爾加入海軍，過著放蕩無比的生活。然而伊尼絲對於這一切相當滿足——沒有後顧之憂、願意和她離婚的男人，這就是六歲時的她選擇了卡賽爾．埃斯卡蘭特的原因。然而這絕對不是伊尼絲希望從輕浮的卡賽爾口中聽到的回答——「我雖然是個混帳，但比妳想的還要老實，伊尼絲．瓦萊斯特納。」",
+    "trialUrl": "https://drive.google.com/file/d/1Bv5KwPZehqfBy4t37T8tDT6B69yUCHU0/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/002.jpg"
+  },
+  {
+    "id": "003",
+    "title": "我的誘人女僕",
+    "aliases": "窈窕女僕 我的可愛女僕 我的公平女僕 我的好女僕",
+    "koreanTitle": "마이 페어 메이드",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "靈魂互換",
+      "傲嬌男主",
+      "甜寵"
+    ],
+    "synopsis": "某一天，身為女僕的我突然附身在大小姐身上！！珊蒂·威利的專長是打掃，興趣是服侍傲嬌且嘴巴壞的少爺，兩個人將會譜出什麼小戀曲呢！不過少爺有一個未婚妻，人稱社交界最美的美女，陰錯陽差珊蒂因為一場意外附身到未婚妻身上，除了打掃跟服侍之外什麼都不會的珊蒂，能夠完美的扮演大小姐身分的未婚妻嗎？",
+    "trialUrl": "https://drive.google.com/file/d/15SrW35xsbCJ6FEcJt9QHLjFt0gmOlriP/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/003.jpg"
+  },
+  {
+    "id": "004",
+    "title": "巴斯蒂安",
+    "aliases": "Bastian",
+    "koreanTitle": "바스티안",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "契約婚姻",
+      "先婚後愛",
+      "虐戀"
+    ],
+    "synopsis": "回收商的孫子和乞丐公主結婚了。這是一份為了各自利益而訂立的2年有效期的合約。巴斯蒂安．克勞維茨是一位受人景仰的海軍軍官和大富豪，雖然取得了輝煌的成功，但由於卑賤的出身而受到輕蔑。奧黛特．馮．迪森只剩下過去的榮耀，成為了沒落貴族，即使擁有皇室血統卻只能打零工維持生計。她需要錢來開始新的生活，而他認為這是一筆成功的交易，直到意外發生為止。「你毀了我最珍貴的東西，所以你也應該失去最珍貴的東西才公平，對吧？」",
+    "trialUrl": "https://drive.google.com/file/d/1pSG3jBi2PXaH_v6v_4nNPwYFSrms8jhN/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/004.jpg"
+  },
+  {
+    "id": "005",
+    "title": "向我乞求",
+    "aliases": "哀求我吧 向我乞求吧 對我哀求吧 試著乞求吧",
+    "koreanTitle": "내게 빌어봐",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "強制愛",
+      "虐戀",
+      "追妻火葬場"
+    ],
+    "synopsis": "披著禁慾而優雅貴族外皮的卑劣怪物——萊昂·溫斯頓上尉，在得知女僕「莎莉」其實是革命軍間諜「葛蕾絲」後，撕下了貴族的偽裝。為了守護革命軍，她不得不答應與敵人進行那場令人作嘔的交易。「求我啊。」每次在敵人面前卑微地乞求活命時，她都在心中發誓：總有一天，我會讓你變得比這更加悲慘。到那時，向我乞求吧，你所能得到的唯有後悔而已。",
+    "trialUrl": "https://drive.google.com/file/d/1vDBzodFEmb-TahDLTMLLCRorkuqAdFPo/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/005.jpg"
+  },
+  {
+    "id": "006",
+    "title": "穿進黑暗小說照顧丈夫",
+    "aliases": "穿進虐文小說照顧丈夫 照顧了悲慘小說裡的丈夫",
+    "koreanTitle": "피폐 소설 속 남편을 보살펴 주었다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "救贖",
+      "養成",
+      "執著男主"
+    ],
+    "synopsis": "我穿進了黑暗悲慘的小說裡，成為把年僅13歲的小丈夫照自己喜好擺弄、最終卻迎來死亡的角色——阿斯特爾·海因斯。社交界都嘲笑她是帶著小孩子玩過家家的醜八怪千金，卻不知道布萊昂總是戰戰兢兢、深怕阿斯特爾離開自己的原因。「拜託別留下我一個人……沒有夫人我活不下去的。」當我試圖放手讓他去尋找屬於自己的位置時，他卻緊抓著我不放。",
+    "trialUrl": "https://drive.google.com/file/d/15PZLSCh4GxyaoqZQorJ_ovjOhsHSp0DS/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/006.jpg"
+  },
+  {
+    "id": "007",
+    "title": "摯愛卻想殺死的你",
+    "aliases": "深愛著的、想殺掉的 我渴望殺死的摯愛",
+    "koreanTitle": "사랑하는, 죽이고픈",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "虐戀",
+      "執著男主",
+      "雙重人格"
+    ],
+    "synopsis": "深愛的大叔睡著時，想殺掉的大叔便會醒來。吉賽兒單戀著從戰場上救出並撫養她長大的大叔——艾德溫。原以為兩人終於修成正果，卻發現大叔竟然患有雙重人格，那些愛意不過是被他體內的敵人「洛倫茨」玩弄於股掌之間的謊言。無法將親手養大的孩子視為女人的艾德溫、只能將他視為男人的吉賽兒，以及不斷挑撥失和的洛倫茨，以名為慾望的瘋狂寫下的這場災難般的愛恨糾葛落幕之日，因愛而殺之人究竟會是誰？",
+    "trialUrl": "https://drive.google.com/file/d/1Q2fUOBQp6GaRdJ_E5pde7DeeCK9fO2bO/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/007.jpg"
+  },
+  {
+    "id": "008",
+    "title": "假懷孕後丈夫回來了",
+    "aliases": "假裝懷孕後，丈夫卻回來了 我假裝懷孕，老公回來了",
+    "koreanTitle": "임신한 척했는데 남편이 돌아왔다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "契約婚姻",
+      "甜寵",
+      "團寵"
+    ],
+    "synopsis": "在原作故事開始前，我轉生成了背負龐大債務的落魄貴族。為了賺進大筆酬勞，我決定應徵反派公爵家尋找的「假裝懷孕」契約假媳婦，想著只要等幾個月就可以領錢離婚。誰知道公公把繼承份額全給我、婆婆想直接收養我、連反派小叔都黏著我不放！正當我打算拿錢走人時，原作中明明應該下落不明的公爵家長子「艾奇安」卻突然現身了——「聽說我結婚了。我的妻子在哪裡？」",
+    "trialUrl": "https://drive.google.com/file/d/1r-GU0uElIWBgYAj71Q1U2souV7Smqy5P/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/008.jpg"
+  },
+  {
+    "id": "009",
+    "title": "五月花園",
+    "aliases": "在五月的花園裡",
+    "koreanTitle": "오월의 정원에서",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "貴族愛情",
+      "雙向救贖",
+      "虐戀"
+    ],
+    "synopsis": "雙親離世後，等待著凡妮莎的只有龐大的債務與一場婚姻。貪婪的叔父毫不猶豫地將她賣給年邁的伯爵作為續絃，而為了毀掉這門婚約，她需要一場醜聞——一場極為駭人聽聞、徹底毀滅名聲的醜聞。「凡妮莎，妳的人生很無聊嗎？無聊到想和我這種傢伙糾纏在一起、白白浪費光陰的程度？」",
+    "trialUrl": "https://drive.google.com/file/d/16eGs4SQnaDY1MkJmG5m-coVagE5rd4U1/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/009.jpg"
+  },
+  {
+    "id": "010",
+    "title": "傲慢的肖像",
+    "aliases": "驕傲的肖像 驕慢的肖像",
+    "koreanTitle": "교만의 초상",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "宮廷權謀",
+      "執著男主",
+      "虐戀"
+    ],
+    "synopsis": "「聽說他們想要一個看不見的孩子，去當皇太子的貼身侍女。」立於權力暗鬥頂點的皇太子，以及為了將他推入深淵而被送進宮的侍女——蒂安娜。「皇兄天性溫柔體貼，對柔弱美麗的事物總是難以狠心拒絕。妳就去遮蔽他的雙眼、蒙蔽他的雙耳吧。」不，這世上的人肯定徹底誤會了這位殿下。蒂安娜從未見過像他這樣殘酷卻又迷人的惡魔。",
+    "trialUrl": "https://drive.google.com/file/d/1SYKSSiikgTOa1uDcyxM8RMO9gZOyvYUP/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/010.jpg"
+  },
+  {
+    "id": "011",
+    "title": "願你忘記我",
+    "aliases": "請忘記我 祈願你將我遺忘 願你將我遺忘",
+    "koreanTitle": "그대 나를 잊으소서",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "失憶",
+      "虐戀",
+      "追妻火葬場"
+    ],
+    "synopsis": "因轟炸導致腦部損傷而失憶的我，失去了自己，卻還有一個愛我愛到甘願赴死的丈夫。「我想找回記憶。」「忘掉吧。無論是我、是妳，還是這一切。因為一無所知才是良藥啊。」唯獨記憶，他絕不肯還給我。我的過去究竟潛藏著什麼樣可怕的真相？當我終於直面真相的那一刻——「你這個騙子，你欺騙了我！」我變得想殺死我的丈夫。",
+    "trialUrl": "https://drive.google.com/file/d/13Dh0JF-s3lV4kj7bfrR4BauWiJpAS9vO/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/011.jpg"
+  },
+  {
+    "id": "012",
+    "title": "破碎也無所謂",
+    "aliases": "就算破碎也無所謂 毀壞也無所謂 就算你破碎也無所謂",
+    "koreanTitle": "망가져도 상관없었다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "追妻火葬場",
+      "虐戀",
+      "執著男主"
+    ],
+    "synopsis": "對卡德爾·巴森伯格而言，世上的一切都輕而易舉，無論是贏得女人的芳心還是玩弄過後再隨手拋棄。而被逼在懸崖邊緣、日復一日置身泥淖的艾莉婕，卻把那份彷彿施捨般的善意當成救贖般珍惜。卡德爾始終以為自己穩操勝券，世界依然照著他的心意運轉——直到艾莉婕竟敢拋棄他、逃之夭夭為止。",
+    "trialUrl": "https://drive.google.com/file/d/1KgSFsibGj7asq79huTpsQpjZBhWlnSzL/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/012.jpg"
+  },
+  {
+    "id": "013",
+    "title": "傲慢與偽善",
+    "aliases": "傲慢與獨善",
+    "koreanTitle": "오만과 독선",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "帶球跑",
+      "追妻火葬場",
+      "破鏡重圓"
+    ],
+    "synopsis": "「傲慢的皇子殿下，可不是只有您一個人懂得玩弄別人。」帝國學院史上最強才女瓦倫蒂亞，人稱「鐵處女」，唯獨帝國第一花花公子皇子雷克薩斯主動靠近了她。初遇便互甩耳光的兩人卻漸漸走近，然而懷有身孕的瓦倫蒂亞在坦白前夕撞見了殘酷的真相，只能選擇逃離。數年後，帶著可愛兒子的瓦倫蒂亞面前，那個可怕的男人再度出現——「他剛才……是叫妳媽媽嗎？」",
+    "trialUrl": "https://drive.google.com/file/d/1UQ-7zkvGCkKzDu9Vt3d1xdDWMBrEMGEP/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/013.jpg"
+  },
+  {
+    "id": "014",
+    "title": "請不要向小姑復仇",
+    "aliases": "不要對小姑復仇 請不要對小姑復仇",
+    "koreanTitle": "시누이에게는 복수하지 마세요",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "甜寵",
+      "搞笑"
+    ],
+    "synopsis": "我穿成了羅曼史奇幻復仇小說中註定走向毀滅的反派小姑。為了在被騙婚的新任大嫂改嫁給北方大公之前從她的復仇名單中脫身，我付出了淚流滿面的努力——結果大嫂卻死活不肯離婚，更雪上加霜的是，原本應該和大嫂湊成一對的北方大公竟然對我一見鍾情！變成自己最愛CP的絆腳石，現在到底該怎麼辦才好？",
+    "trialUrl": "https://drive.google.com/file/d/1QPX39v4cip5oSAYRvrNfVIcffXBzoRYF/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/014.jpg"
+  },
+  {
+    "id": "015",
+    "title": "兩個丈夫的婚約",
+    "aliases": "與兩個丈夫的結婚契約",
+    "koreanTitle": "두 남편과의 결혼계약",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "契約婚姻",
+      "替身",
+      "修羅場"
+    ],
+    "synopsis": "羅傑琳被帝國第一騎士——大公梅爾基奧「強行結婚」了。不僅救了她的性命與家人，連債務都一併償還，原來只是因為她長得像他的初戀。就在羅傑琳因為自己只是替身而感到消沉時，她收下了長得酷似丈夫年少時期的「尤利安」作為弟子……「我會守護您的。別再回到那個男人身邊了。」如果同時和兩個丈夫結婚，究竟會變成什麼樣子呢？",
+    "trialUrl": "https://drive.google.com/file/d/1_13kg779N-mEv_9ZJx15zX5FD5Vo5wbI/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/015.jpg"
+  },
+  {
+    "id": "016",
+    "title": "野蠻的求婚",
+    "aliases": "野蠻求婚",
+    "koreanTitle": "야만의 청혼",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "強制愛",
+      "先婚後愛",
+      "執著男主"
+    ],
+    "synopsis": "「我懷上別的男人的小孩了，你還要跟我結婚嗎？」為了拒絕大陸上最殘忍的傭兵隊隊長的求婚，同時也為了守護國家，我撒了謊。但他的回答卻是：「不管小孩是誰的都無所謂，生下來吧，但妳要嫁給我！」我完全猜不透他在想什麼……我的國家十分貧窮，也面臨亡國的危機，他究竟想從我這個落魄公主身上獲得什麼？",
+    "trialUrl": "https://drive.google.com/file/d/1j8yI-VRFeFUm_dQ_xmlqG1ZdZ3EVsplD/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/016.jpg"
+  },
+  {
+    "id": "017",
+    "title": "特務惹上瘋狗",
+    "aliases": "特務愛上瘋狗 梅莉精神病",
+    "koreanTitle": "메리 사이코",
+    "genre": "現代言情",
+    "featured": false,
+    "tags": [
+      "現代言情",
+      "執著男主",
+      "瘋批",
+      "懸疑愛情"
+    ],
+    "synopsis": "如夢似蜜般兩年的婚姻生活。某天，丈夫卻無聲無息地消失了。身為平凡家庭主婦、同時也是盲人的韓書玲，踏上尋夫之路，卻得知了無法想像的真相——丈夫其實是擁有百種面貌的黑色特務！而她所相信的一切，不過只是他「任務」的一部分。在徹底崩塌的絕望之中，逐漸歇斯底里的書玲，開始釋放自己深藏的瘋狂——既然抓不到他？那就讓他來抓我吧！",
+    "trialUrl": "https://drive.google.com/file/d/1nwT8W5V4kXGSPpAdul4cV-s5wjdD1_YX/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/017.jpg"
+  },
+  {
+    "id": "018",
+    "title": "辦公室內請保持肅靜",
+    "aliases": "在公司內請保持肅靜 社內請肅靜",
+    "koreanTitle": "사내에서는 정숙할 것",
+    "genre": "現代言情",
+    "featured": false,
+    "tags": [
+      "現代言情",
+      "職場戀愛",
+      "霸總",
+      "甜寵"
+    ],
+    "synopsis": "羅率最近簡直生不如死，繁重的工作與善後全都是拜那個名叫權詩鎮的爛人代表所賜！週五深夜十一點，滿腔怒火的她闖進權詩鎮的辦公室準備抗議到底，卻當場撞見正在加班「自我安慰」的變態上司！空氣中兩人的視線交會，金娜率不但沒有逃跑，還與他度過了一個瘋狂的夜晚！",
+    "trialUrl": "https://drive.google.com/file/d/1tU2O9Q6xWA94bIbTVahG_FJ5g7A5xJek/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/018.jpg"
+  },
+  {
+    "id": "019",
+    "title": "問題王子",
+    "aliases": "問題王子殿下 有問題的王子",
+    "koreanTitle": "문제적 왕자님",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "先婚後愛",
+      "追妻火葬場",
+      "虐戀"
+    ],
+    "synopsis": "艾爾娜·哈爾迪被父親拋棄，安靜地生活在巴登外婆家。然而她的外公巴登男爵去世後，所有的財產都將被轉移出去！無論如何都想守住巴登家的艾爾娜獨自前往施別林向父親尋求幫助⋯並且在那裡遇到了王室的「毒蘑菇」比約倫·德奈斯特——因醜聞而放棄王世子位置的王室浪子！遞向想要守住巴登家的艾爾娜的毒蘑菇⋯！「艾爾娜小姐，不能吃毒蘑菇，吃了會沒命的。」",
+    "trialUrl": "https://drive.google.com/file/d/1KR28pAShi8m2hUO46s84YRnk5Fn_NcLA/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/019.jpg"
+  },
+  {
+    "id": "020",
+    "title": "試著改變故事類型吧！",
+    "aliases": "試著改變小說題材吧 試著換個類型吧 惡女翻轉劇本",
+    "koreanTitle": "장르를 바꿔보도록 하겠습니다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "甜寵",
+      "溫馨治癒"
+    ],
+    "synopsis": "我意外穿越到自己喜歡的復仇小說裡，成了惡毒又愚蠢的反派阿姨尤荻特。小說中10歲的男主角魯卡是文特瓦爾德家族私生子與繼承人，當叔父前來帶走魯卡時，針對繼承權的陰謀也隨之展開，而尤荻特正是第一個被犧牲的角色。為了活命，我決心送走魯卡、遠離主線，沒想到魯卡卻突然喊我「媽媽」，迫使我只能以他母親的身分踏入文特瓦爾德家族。",
+    "trialUrl": "https://drive.google.com/file/d/1crwwIicoHcVB4-18YDvaAqEPMbXHqRFc/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/020.jpg"
+  },
+  {
+    "id": "021",
+    "title": "只為尋求丈夫支持",
+    "aliases": "讓丈夫站在我這邊的方法 讓丈夫站在我身邊的方法",
+    "koreanTitle": "남편을 내 편으로 만드는 방법",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "先婚後愛",
+      "救贖",
+      "虐戀"
+    ],
+    "synopsis": "我成了奇幻小說中死於丈夫手裡的反派配角「露德貝琪亞」。這個世界的渾蛋父親又替我找了一名政治聯姻的對象，問題是，那個人正是將來會親手殺了我的丈夫。為了先找到生路，我決定在北方人面前盡可能表現得善良無害、守護原著中會被我害死的丈夫妹妹，甚至假裝愛上丈夫——「我喜歡上你了！」所以拜託你放過我吧！",
+    "trialUrl": "https://drive.google.com/file/d/1QHVuHg-2sJW2ku2-B42Hjw_fw4jQgdPH/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/021.jpg"
+  },
+  {
+    "id": "022",
+    "title": "我好像拔了獅子的鬃毛",
+    "aliases": "我好像拔到獅子的鬃毛了 我好像碰了獅子的鼻毛",
+    "koreanTitle": "사자의 코털을 건드린 것 같아요",
+    "genre": "現代言情",
+    "featured": false,
+    "tags": [
+      "現代言情",
+      "職場戀愛",
+      "霸總",
+      "搞笑",
+      "甜寵"
+    ],
+    "synopsis": "「如果我要結婚的話，我想和社長結婚！因為太喜歡他了！」為了擺脫眼前的危機，我對永遠不可能有交集的風雲人物社長撒了謊，豈料社長竟正好經過並聽見了！從那天起他突然頻繁出現在我身邊，甚至傳出解除政治聯姻的消息，並開口提議：「我也喜歡妳，李丹雅小姐。我們結婚吧。」看來我似乎……不小心惹到那頭只知道工作的「獅子」了。",
+    "trialUrl": "https://drive.google.com/file/d/1XC8VIJL05O-TmDopjtkcmYjeARYIaKRe/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/022.jpg"
+  },
+  {
+    "id": "023",
+    "title": "夜夜擁抱假公女的人",
+    "aliases": "每晚擁抱假公女的人 夜夜擁抱假公主的人",
+    "koreanTitle": "가짜 공녀를 밤마다 안는 이는",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "強制愛",
+      "執著男主",
+      "懸疑愛情"
+    ],
+    "synopsis": "「擁有與身分不相稱的高貴外貌呢。」這份與低微出身不符的高貴容貌，正是他買下她的理由。對他而言，布雷蒂不過是一件實用的物件，不多也不少。然而某個雨夜起，他卻開始頻頻在深夜造訪她的房間，以強勢而危險的態度打破原本的界線，讓她無處可逃。在夜晚的迷離與試探之中，究竟每晚將她擁入懷中的那個人是誰？",
+    "trialUrl": "https://drive.google.com/file/d/1wx39VKxWQewFn1Yx-jYexbddVWWUuwVo/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/023.jpg"
+  },
+  {
+    "id": "024",
+    "title": "穿越成怪談般的惡女",
+    "aliases": "附身後竟成了怪談 附身後變成了怪談 我的附身變成了怪談",
+    "koreanTitle": "빙의했더니 괴담이 돼 버렸다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "惡役千金",
+      "搞笑",
+      "奇幻冒險"
+    ],
+    "synopsis": "我穿越進了一部浪漫奇幻小說，卻偏偏在原主葬禮當天從棺材裡醒來。因為看過太多小說而分不清作品名稱，加上家人冷漠、女傭發抖，我八成穿成了惡女。為了自保，我試著照奇怪圖紋召喚精靈或巨龍，結果卻召來一隻三隻眼的豹紋橘貓。在羅漢森伯爵家眾人眼中，卻有一頭披著已故伊凡潔琳小姐皮囊的怪物——自以為在演浪漫奇幻小說的女主角，與因她而親身經歷怪談的周遭眾人。",
+    "trialUrl": "https://drive.google.com/file/d/1GyS7jqd5J2tbQigz-myegHhefxwlRkg_/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/024.jpg"
+  },
+  {
+    "id": "025",
+    "title": "惡女重生",
+    "aliases": "惡女的二次人生 惡女的王座 惡女活了兩次",
+    "koreanTitle": "악녀는 두 번 산다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "宮廷權謀",
+      "復仇",
+      "大女主"
+    ],
+    "synopsis": "謀略的天才亞勒緹潔亞犯下各種惡行，只為了親手將哥哥送上皇位，種種付出換來的卻是背叛。死到臨頭，願意向她伸出援手的，卻只有她一直以來的宿敵——正直無私的薛狄大公。她用自己的生命作為代價，淌著血淚使用古代魔法將時間逆轉回到18歲那年，這一次她下定決心要為了薛狄大公成為惡女。「請向我求婚吧！我會讓您成為皇帝的。」作為向惡魔跪下的代價，我將會代替您弄髒自己的雙手，化身惡魔。",
+    "trialUrl": "https://drive.google.com/file/d/1Rso9GfmpnmlV1suVsaKC6pZkLxNztOb9/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/025.jpg"
+  },
+  {
+    "id": "026",
+    "title": "其實我才是真正的千金",
+    "aliases": "其實我才是正牌千金 其實我才是真的 我才是真的",
+    "koreanTitle": "사실은 내가 진짜였다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "真假千金",
+      "復仇",
+      "大女主"
+    ],
+    "synopsis": "為了得到父親的關愛，綺拉一直以來都壓抑著自己，直到某天突然出現一名叫作柯潔特的女子，自稱才是大公唯一的親生女兒，結果綺拉被指為冒牌貨並遭到處刑。在生命的最後一刻，對方在她耳邊低語：「其實，妳才是真的。」隨著這句話她不明就裡地回到了過去，這輩子她已經厭倦了苦苦掙扎，只想隨他們去——可是原本始終冷漠以對的父親，態度卻不知為何變得有些奇怪。",
+    "trialUrl": "https://drive.google.com/file/d/1qYKWF5drUCvdiIherilRjmIiZgcydC_z/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/026.jpg"
+  },
+  {
+    "id": "027",
+    "title": "當個惡女輕鬆又愉快",
+    "aliases": "做個惡女好安逸 因為是惡女所以既方便又好呢 身為惡女的好處",
+    "koreanTitle": "악녀라서 편하고 좋은데요?",
+    "genre": "歐風奇幻",
+    "featured": true,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "惡役千金",
+      "事業型女主",
+      "爽文"
+    ],
+    "synopsis": "「當惡女又怎樣？很爽啊！」銀湯匙？金湯匙？不——是超特級奧利哈鋼湯匙！穿成惡女的尹道熙，直接完成1億8千萬級的人生逆轉。內心小心翼翼，外表卻是女王氣場爆棚，再加上穿書前名校出身的知識全開，根本無敵！而且還附贈一位若在現代，能在江南蓋好幾棟大樓等級的超帥男人！「還以為當惡女只會被討厭、快快領便當？結果這根本是中頭獎吧！！！！」",
+    "trialUrl": "https://drive.google.com/file/d/1MO6x3-CXXMvXBtqkMXnCd0MONWwTlqgj/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/027.jpg"
+  },
+  {
+    "id": "028",
+    "title": "穿越者的專屬特權",
+    "aliases": "為附身者的特惠 穿越者的特權 穿越者的幸運禮",
+    "koreanTitle": "빙의자를 위한 특혜",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "大女主",
+      "爽文",
+      "奇幻冒險"
+    ],
+    "synopsis": "死後睜開眼卻身在穿越審查局，我竟然穿越進生存難度S級、讓讀者鬱悶到彷彿吃了一堆地瓜的無限重生小說《重生到拯救世界為止》，還成了被欺壓的平民傭人的女兒？！不過我死前購買的「穿越生命保險全套組合」卻讓我得到了超好康的特權……憑著靠宅宅之力習得的超強領悟力、保險優惠及神的偏愛與寵愛，在充滿地瓜的S級末日小說中求生的故事就此展開！",
+    "trialUrl": "https://drive.google.com/file/d/1pyXfj68oZJGqjqXtRLy1PhyJwuEo4_z_/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/028.jpg"
+  },
+  {
+    "id": "029",
+    "title": "默許侵占",
+    "aliases": "默許侵佔 背離品格 背叛尊嚴 尊嚴的背叛",
+    "koreanTitle": "품격을 배반한다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "強制愛",
+      "追妻火葬場",
+      "虐戀"
+    ],
+    "synopsis": "擁有小小領地的維爾迪耶家族正面臨嚴重的財務危機，腿腳不便的長女克洛伊四處奔波為妹妹張羅婚事，卻在夏夜舞會上被傲慢的年輕公爵達米安抓住了致命的把柄。三年前戰爭期間那場不愉快的初遇，原來與公爵之間的孽緣至今仍在延續。當妹妹闖下無法挽回的大禍，為了拯救陷入危機的家人，克洛伊最終親自找上這位傲慢的公爵，展開她一生中最大的一場豪賭……。",
+    "trialUrl": "https://drive.google.com/file/d/1DZRkDWQ3ll_vv4-Ma2HEg7WfozLTrlCj/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/029.jpg"
+  },
+  {
+    "id": "030",
+    "title": "救援方程式",
+    "aliases": "救贖方程式 諾丁漢伯爵的救贖",
+    "koreanTitle": "구원 방정식",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "雙向救贖",
+      "虐戀"
+    ],
+    "synopsis": "參戰後身心留下巨大創傷的諾丁漢伯爵，令麥德琳飽受他傲慢與冷漠的折磨。為了逃離這個男人而策劃私會的她，最終在悔恨中迎來死亡——但當她再次睜開眼時，卻回到了十七歲那年、大戰爆發前的一年。下定決心「再也不要與那個男人有所牽扯」不過片刻，在戰爭與時代的狂瀾之中，兩人的命運卻無可挽回地再度交織在一起……跨越大陸與時空的兩人，究竟能否拯救彼此？",
+    "trialUrl": "https://drive.google.com/file/d/11-Oxpzy0c6AUDTADWqy8I7BPAnu84E3N/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/030.jpg"
+  },
+  {
+    "id": "031",
+    "title": "社內相親",
+    "aliases": "我和社長相親相愛 我和總裁相了個親 辦公室相親",
+    "koreanTitle": "사내 맞선",
+    "genre": "現代言情",
+    "featured": true,
+    "tags": [
+      "現代言情",
+      "職場戀愛",
+      "霸總",
+      "契約戀愛",
+      "甜寵",
+      "搞笑"
+    ],
+    "synopsis": "平凡上班族申夏莉因為缺錢，代替不想結婚的好友去相親，目標是留下最糟糕的印象讓對方打消念頭！沒想到對方不僅沒被嚇跑，還自我介紹是在「星雲企業」工作——那不就是我們公司嗎！而且眼前這個男人竟然是我們公司的社長姜泰武！「我……可不能被炒魷魚啊……」到底為什麼會跟我們公司的無情社長相親啊！",
+    "trialUrl": "https://drive.google.com/file/d/1G9JVA5Gy9qJOBs5tj0AVu_ztmDJaidKE/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/031.jpg"
+  },
+  {
+    "id": "032",
+    "title": "成為我筆下男主角的妻子",
+    "aliases": "成為我筆下男主之妻 成為我男主的妻子 我成為了男主角的妻子",
+    "koreanTitle": "내 남자 주인공의 아내가 되었다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "救贖",
+      "雙強",
+      "甜寵"
+    ],
+    "synopsis": "我穿越進自己寫的小說《皇帝與聖女》裡，成了結局必定轟轟烈烈慘死的最大反派。比起被譽為天才魔法師的輝煌未來，我只想要安逸和平的晚年生活……然而未來將拯救世界的英雄男主角「西格倫」，居然就在我眼前奄奄一息？看見他輾轉戰場而傷痕累累的模樣，我下定決心一定要帶給我筆下受苦的他一個幸福和美好的未來。",
+    "trialUrl": "https://drive.google.com/file/d/1HSDKVNi2FAkQ06Loc26xipPr1HjQbJ1L/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/032.jpg"
+  },
+  {
+    "id": "033",
+    "title": "無法親近的千金",
+    "aliases": "不可接近的女士 不可接近的小姐 孤獨的千金",
+    "koreanTitle": "접근 불가 레이디",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "復仇",
+      "大女主",
+      "爽文"
+    ],
+    "synopsis": "凋零的玫瑰再度綻放，這次重生，她將只為自己而活──一直以來遭受家族厭棄的希莉絲，不斷重生卻不斷重複悽慘命運，直到迎來第七次死亡並再次睜眼，回到力量覺醒的那一天。殘酷的父親、偽善的兄長、自私的繼妹與假面未婚夫，她對他們的奉獻只換來一次次被推入深淵。這一次重生，就輪到希莉絲先一步拋棄所有人──然而理應回歸陌路的那名男子，卻帶著似曾相識的執著目光對她緊追不捨……",
+    "trialUrl": "https://drive.google.com/file/d/1VrdtjmSlxrI2ny1xIx86OxF-lWlFGqBl/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/033.jpg"
+  },
+  {
+    "id": "034",
+    "title": "爸爸，請和我結婚",
+    "aliases": "爸爸請跟我結婚 快去搞定鐵壁皇帝 誘惑反派的爸爸吧",
+    "koreanTitle": "악당의 아빠를 꼬셔라",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "救贖",
+      "甜寵",
+      "先婚後愛"
+    ],
+    "synopsis": "車禍醒來發現身處最喜歡的網絡小說世界，而且還是在原作主角出生之前、他們父母的世代！為了防止接下來的不幸，本來想阻止綁架事件，結果自己卻遭殃了？！被綁架已經夠委屈了，身體又承受不住魔力，沒想到只要待在綁匪皇帝身邊就會恢復正常！看來想拯救那個和惡女結婚又慘遭兒子殺害的男人，以及對魔力不適的自己，唯有我們兩個人結婚！「爸爸，請跟我結婚！」",
+    "trialUrl": "https://drive.google.com/file/d/1l8UQfLikvD7KBvIUt_BzTZT4hjLUQYHZ/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/034.jpg"
+  },
+  {
+    "id": "035",
+    "title": "是誰偷走了皇后",
+    "aliases": "是誰劫走了皇后 誰偷走了皇后 偷走皇后的人是誰",
+    "koreanTitle": "황후를 훔친 이는 누구인가",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "虐戀",
+      "雙強",
+      "執著男主"
+    ],
+    "synopsis": "寒風凜冽，大雪紛飛。被孤零零地留在雪地裡的蘿潔琳決定欣然接受死亡。她已經找不到活下去的理由，因為她的家人、她的朋友全都不在她身邊了⋯⋯就在她想著就這樣凍死也不錯的時候，敵國的大將軍塔蒙．克拉西斯帶走了被拋棄的她⋯⋯",
+    "trialUrl": "https://drive.google.com/file/d/1Y0matQwXDRDKLXBeGTTgIGOX16dnkS05/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/035.jpg"
+  },
+  {
+    "id": "036",
+    "title": "怪物領主是美男",
+    "aliases": "丈夫隱藏了美貌 老公隱藏了美貌 我秘密地很帥氣的丈夫",
+    "koreanTitle": "남편이 미모를 숨김",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "先婚後愛",
+      "甜寵",
+      "事業型女主"
+    ],
+    "synopsis": "據說「哈爾斯泰德城」歷代都會誕生可怕怪物，而那位以醜陋聞名的城主「埃爾登」更是終年以面具遮掩容貌。代替姐姐們嫁進來的蕾緹夏因此被眾人戲稱為「嫁給怪物的女人」，然而沒有人知道這段婚姻藏著一個祕密。「我本來想盡快和妳離婚，但很抱歉，我好像把離婚協議書弄丟了！」『當然找不到，因為是我燒掉的。』這麼帥的老公，怎麼可能離婚？！",
+    "trialUrl": "https://drive.google.com/file/d/1U7XmrAne7qRDlW3IP1FCRQ22d9yvE9A0/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/036.jpg"
+  },
+  {
+    "id": "037",
+    "title": "所以我和廢太子結婚了",
+    "aliases": "所以我和廢皇太子結婚了 於是我和廢太子結婚了",
+    "koreanTitle": "그래서 나는 폐태자와 결혼했다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "復仇",
+      "契約婚姻",
+      "修羅場"
+    ],
+    "synopsis": "被戀人背叛、孩子也被奪走的我有了第二次機會！我要讓欺騙我的戀人和他的情婦墜入深淵，讓那個被我利用的善良丈夫只走花路。我為丈夫增加財富、甚至承諾會和他離婚，丈夫卻對我發脾氣：「女王，我不會再說喜歡妳了，所以不要離我而去。」還有一向為了有趣而行動、現在卻對我糾纏不休的帝國第一刺客……你們到底為什麼這樣對我啊？！",
+    "trialUrl": "https://drive.google.com/file/d/1obaCcwYApt1pwgfkqm_et98qOMabkPeM/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/037.jpg"
+  },
+  {
+    "id": "038",
+    "title": "溫德柏格",
+    "aliases": "溫德伯格 溫德堡",
+    "koreanTitle": "윈드버그",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "先婚後愛",
+      "貴族愛情",
+      "日久生情"
+    ],
+    "synopsis": "被稱為「北方之王」的溫德柏格第13代公爵傑拉德，同時也是十三個爵位的繼承人與在初戀中徹底失敗的男人。為了無法再拖延的「繁衍繼承人」義務，他舉辦舞會選擇了子爵家的長女蘿絲琳作為公爵夫人。「請不要抱持任何期待。」始於義務的婚姻生活，只為了孕育繼承人而存在的每週二夜晚，在一個個累積起來的星期二夜晚後，他成了徹底墜入愛河的男人。",
+    "trialUrl": "https://drive.google.com/file/d/18O9GUcKwATfCliZmnVC8zYRNHRSrO5fA/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/038.jpg"
+  },
+  {
+    "id": "039",
+    "title": "以為迎來結局，回來卻發現畫風突變",
+    "aliases": "以為贏來結局回來後卻發現畫風突變 溫馨戀愛故事變黑",
+    "koreanTitle": "엔딩인 줄 알고 돌아왔더니 장르가 바뀜",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "反轉",
+      "執著男主",
+      "瘋批"
+    ],
+    "synopsis": "雖然成了原著小說中的惡女，但我成功避開死亡旗幟並偽裝死亡順利逃走，躲起來等待屬於自己的快樂結局。終於傳來原著男女主角結婚的消息，我卻因母親的訃告而趕了回來……怎麼還是一片修羅場？我甚至被關了起來？！身為前未婚夫的原著男主角正用發瘋般的眼神看著我笑：「早知道區區一紙訃告就能騙到妳，我就早點發了。現在妳哪裡也去不了了。」",
+    "trialUrl": "https://drive.google.com/file/d/1r6VJveAUspUT1yvDpTBpFCbyDxJH3PyO/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/039.jpg"
+  },
+  {
+    "id": "040",
+    "title": "我與惡魔的終身契約",
+    "aliases": "作為壞女人活下去 作為惡女活下去 反派千金要退休了",
+    "koreanTitle": "그냥 악역으로 살겠습니다",
+    "genre": "歐風奇幻",
+    "featured": true,
+    "tags": [
+      "歐風奇幻",
+      "穿書",
+      "惡役千金",
+      "契約戀愛",
+      "甜寵"
+    ],
+    "synopsis": "穿越到書裡附身到反派公爵千金身上，竟變成差點殺死女主角的犯人！本來想找個安靜的地方吃喝玩樂活下去，結果卻被驅逐到超級冷的北方。在凍死之前，我召喚了操縱火焰的大惡魔來點燃壁爐……可是他為什麼還不回去？雖然為了生火和惡魔簽下終生契約，但我竟然還要負起責任幫他排解欲望（？）！大型汪星人惡魔和渣女反派千金吵吵鬧鬧的浪漫故事。",
+    "trialUrl": "https://drive.google.com/file/d/1Z65Ip5om7viMcukkdc9HJAaILEwyg9uZ/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/040.jpg"
+  },
+  {
+    "id": "041",
+    "title": "代價是你們的一切",
+    "aliases": "對你而言代價是一切",
+    "koreanTitle": "대가는 너희의 모든 것",
+    "genre": "歐風奇幻",
+    "featured": true,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "復仇",
+      "大女主",
+      "爽文"
+    ],
+    "synopsis": "被自己收養家庭的哥哥和帝國公主利用，身為太子妃涅里絲卻被收養自己的一家人和丈夫虐待，最終中毒身亡，死前她詛咒了那些曾經虐待和利用她的人。死後她重生回歸到所有不幸的開始——12歲那年，獲得第二次機會的她下定決心要向那些踐踏她的人報仇。「我不幸的開端、憤怒的起源，我要在發生一切的這個地方，讓他們付出代價。」",
+    "trialUrl": "https://drive.google.com/file/d/1sq-Y_mkLVURNbGEnfEEVwf4GXIpg4ZH1/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/041.jpg"
+  },
+  {
+    "id": "042",
+    "title": "夫家對我太執著",
+    "aliases": "婆家對我太執著 夫家對我執著 我的夫家對我執著",
+    "koreanTitle": "시월드가 내게 집착한다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "契約婚姻",
+      "團寵",
+      "溫馨治癒"
+    ],
+    "synopsis": "我的丈夫和家人，為了遺產謀殺了我。回到過去的我下定決心要拯救自己的性命及遺產。我向受到家族詛咒、對財產和女人都毫無興趣的拉菲雷昂公爵，提出締結1年契約婚姻的提議。",
+    "trialUrl": "https://drive.google.com/file/d/1mJ1MBiERT6JIitJiUpGS5tlqlc7dCxfP/view?usp=drivesdk",
+    "coverStyle": "cover-tone-2",
+    "cover": "covers/042.jpg"
+  },
+  {
+    "id": "043",
+    "title": "彭德爾頓小姐",
+    "aliases": "Miss Pendleton",
+    "koreanTitle": "미스 펜들턴",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "貴族愛情",
+      "日久生情",
+      "甜寵"
+    ],
+    "synopsis": "倫敦社交界有名的媒人和29歲的「老處女」，這兩個相反的形容詞皆在指蘿拉．彭德爾頓。她接到要幫一位名叫伊恩．道爾頓找另一半的委託，但各方面都是第一名的新郎要求婚的對象正是蘿拉本人。",
+    "trialUrl": "https://drive.google.com/file/d/1NxaqU8bOtzj_8LwqncIv1kqfVt7lsJNy/view?usp=drivesdk",
+    "coverStyle": "cover-tone-3",
+    "cover": "covers/043.jpg"
+  },
+  {
+    "id": "044",
+    "title": "只需要公爵的孩子",
+    "aliases": "只為公爵之子 重生後我只想要公爵的孩子 我只需要公爵的孩子",
+    "koreanTitle": "공작님의 아이만 필요합니다",
+    "genre": "歐風奇幻",
+    "featured": false,
+    "tags": [
+      "歐風奇幻",
+      "重生",
+      "契約婚姻",
+      "追妻火葬場"
+    ],
+    "synopsis": "「如果能回到過去，我絕對不會愛上那個人。」重生後，與前夫的第二次婚姻僅僅只是為了孩子。懷抱著「只為再次見到孩子」的執念，她提出維持一年契約婚姻，並協助他查明十年前事件的真相。原以為只是一場名存實亡的婚姻……「我們也不一定非得要度過初夜…」「但我想要。」這次的他，與前世截然不同。",
+    "trialUrl": "https://drive.google.com/file/d/1V0KMdYoXSF_9LzcTDcgNPsaW3Z7XdCJU/view?usp=drivesdk",
+    "coverStyle": "cover-tone-4",
+    "cover": "covers/044.jpg"
+  },
+  {
+    "id": "045",
+    "title": "貌似我的孩子",
+    "aliases": "長得像我的孩子 像我的孩子",
+    "koreanTitle": "날 닮은 아이",
+    "genre": "現代言情",
+    "featured": true,
+    "tags": [
+      "現代言情",
+      "破鏡重圓",
+      "帶球跑",
+      "失憶"
+    ],
+    "synopsis": "在求婚前夕因意外而失憶的男人鄭知憲，以及認為自己被知憲甩了的女人李禎梧。時隔7年再次相逢的兩人，知憲仍然不記得一切，卻有如本能般再次被禎梧吸引。他還不知道……她有一個長得像他們兩人的可愛孩子！",
+    "trialUrl": "https://drive.google.com/file/d/1FnzN-q79Rt853hA8iYd2J7wmAbT5GaoR/view?usp=drivesdk",
+    "coverStyle": "cover-tone-1",
+    "cover": "covers/045.jpg"
+  }
+];
+
+    const state = {
+      view: 'home',
+      prevView: 'home',
+      menuOpen: false,
+      activeBookId: null,
+      searchQuery: '',
+      tagSearchQuery: '',
+      selectedTags: [],
+      tagMatchMode: 'AND',
+      catalogGenre: 'ALL',
+      catalogSort: 'default',
+      carouselIndex: 0
+    };
+
+    let carouselTimer = null;
+    let toastTimer = null;
+    let touchStartX = 0;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function getAllTags() {
+      const counts = new Map();
+      NOVELS.forEach((n) => {
+        (n.tags || []).forEach((t) => {
+          if (t) counts.set(t, (counts.get(t) || 0) + 1);
+        });
+      });
+      return Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hant'))
+        .map(([tag]) => tag);
+    }
+
+    function getDailySeed() {
+      const now = new Date();
+      return now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function getFeaturedNovels() {
+      const rng = mulberry32(getDailySeed());
+      const pool = [...NOVELS];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, 5);
+    }
+
+    function setMenuOpen(isOpen) {
+      state.menuOpen = isOpen;
+      document.getElementById('menuDrawer').classList.toggle('open', isOpen);
+      document.getElementById('menuToggleBtn').setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function navigateTo(viewName, bookId = null) {
+      if (viewName === 'book' && state.view !== 'book') state.prevView = state.view;
+      state.view = viewName;
+      if (bookId) state.activeBookId = bookId;
+      setMenuOpen(false);
+
+      document.getElementById('viewHome').classList.toggle('hidden', viewName !== 'home');
+      document.getElementById('viewSearch').classList.toggle('hidden', viewName !== 'search');
+      document.getElementById('viewCatalog').classList.toggle('hidden', viewName !== 'catalog');
+      document.getElementById('viewBook').classList.toggle('hidden', viewName !== 'book');
+      document.getElementById('viewShop').classList.toggle('hidden', viewName !== 'shop');
+
+      document.querySelectorAll('.menu-item-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === viewName);
+      });
+
+      if (viewName === 'home') {
+        renderHome();
+        startCarouselAuto();
+      } else {
+        stopCarouselAuto();
+        if (viewName === 'search') renderSearchView();
+        if (viewName === 'catalog') renderCatalogView();
+        if (viewName === 'book') renderBookPage();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderBookCover(novel, size = 'md') {
+      if (novel.cover) {
+        return `<img src="${escapeHtml(novel.cover)}" alt="${escapeHtml(novel.title)}" loading="lazy" class="w-full h-full object-cover">`;
+      }
+      const styleClass = novel.coverStyle || 'cover-tone-1';
+      if (size === 'lg') {
+        return `
+          <div class="${styleClass} w-full h-full p-4 flex flex-col justify-between select-none hairline">
+            <div class="text-[9px] tracking-[0.22em] opacity-55 text-center">${escapeHtml(novel.id)}</div>
+            <div class="my-auto text-center px-1">
+              <div class="font-serif-zh text-sm font-normal leading-relaxed line-clamp-3">${escapeHtml(novel.title)}</div>
+              ${novel.koreanTitle ? `<div class="font-kr text-[10px] opacity-60 mt-1.5 line-clamp-2">${escapeHtml(novel.koreanTitle)}</div>` : ''}
+            </div>
+            <div class="text-[9px] tracking-widest opacity-55 text-center">A Latte</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="${styleClass} w-full h-full p-2 flex flex-col justify-between items-center text-center select-none hairline">
+          <span class="text-[8px] tracking-widest opacity-55">${escapeHtml(novel.id)}</span>
+          <span class="font-serif-zh text-[11px] font-normal leading-snug line-clamp-3">${escapeHtml(novel.title)}</span>
+          <span class="text-[8px] opacity-50">A Latte</span>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const featured = getFeaturedNovels();
+      if (state.carouselIndex >= featured.length) state.carouselIndex = 0;
+
+      document.getElementById('carouselTrack').innerHTML = featured.map((novel) => `
+        <div class="carousel-slide px-9 sm:px-11">
+          <div class="flex flex-col items-center text-center max-w-md mx-auto">
+            <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="w-36 h-48 rounded-md overflow-hidden cover-frame cursor-pointer transition-opacity hover:opacity-90 focus:outline-none" aria-label="前往 ${escapeHtml(novel.title)} 頁面">
+              ${renderBookCover(novel, 'lg')}
+            </button>
+
+            <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="font-serif-zh text-base sm:text-lg font-normal tracking-wider mt-4 hover:underline cursor-pointer" style="color: var(--ink-title);">
+              ${escapeHtml(novel.title)}
+            </button>
+            ${novel.koreanTitle ? `<p class="font-kr text-[11px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</p>` : ''}
+
+            <p class="text-xs leading-relaxed line-clamp-2 mt-3 max-w-sm" style="color: var(--ink-body);">
+              ${escapeHtml(novel.synopsis)}
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-1 mt-3">
+              ${(novel.tags || []).slice(0, 4).map((tag) => `
+                <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-[11px] cursor-pointer">#${escapeHtml(tag)}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      updateCarouselPosition();
+
+      const tags = getAllTags();
+      document.getElementById('homeTagCloud').innerHTML = tags.map((tag) => `
+        <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-xs cursor-pointer">#${escapeHtml(tag)}</button>
+      `).join('');
+
+      document.getElementById('homeNovelCount').textContent = NOVELS.length;
+      lucide.createIcons();
+    }
+
+    function renderCarouselDots(count) {
+      document.getElementById('carouselDots').innerHTML = Array.from({ length: count }, (_, i) => {
+        const active = i === state.carouselIndex;
+        return `<button type="button" data-action="carousel-goto" data-index="${i}" class="h-1.5 rounded-full transition-all cursor-pointer" style="width: ${active ? '18px' : '6px'}; background: ${active ? 'var(--accent)' : 'var(--line-strong)'};" aria-label="切換至第 ${i + 1} 本推薦"></button>`;
+      }).join('');
+    }
+
+    function updateCarouselPosition() {
+      document.getElementById('carouselTrack').style.transform = `translateX(-${state.carouselIndex * 100}%)`;
+      renderCarouselDots(getFeaturedNovels().length);
+    }
+
+    function stepCarousel(delta) {
+      const len = getFeaturedNovels().length;
+      if (len <= 1) return;
+      state.carouselIndex = (state.carouselIndex + delta + len) % len;
+      updateCarouselPosition();
+    }
+
+    function stopCarouselAuto() {
+      if (carouselTimer) {
+        clearInterval(carouselTimer);
+        carouselTimer = null;
+      }
+    }
+
+    function startCarouselAuto() {
+      stopCarouselAuto();
+      if (state.view !== 'home') return;
+      carouselTimer = setInterval(() => stepCarousel(1), 4500);
+    }
+
+    function renderNovelRow(novel) {
+      return `
+        <article class="py-5 hairline-b flex gap-4 items-start">
+          <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="w-16 rounded overflow-hidden cover-frame shrink-0 cursor-pointer transition-opacity hover:opacity-85 focus:outline-none" style="height: 88px;" aria-label="進入 ${escapeHtml(novel.title)} 頁面">
+            ${renderBookCover(novel, 'sm')}
+          </button>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="font-serif-zh text-[15px] font-normal hover:underline text-left cursor-pointer" style="color: var(--ink-title);">
+                ${escapeHtml(novel.title)}
+              </button>
+              <span class="text-[10px]" style="color: var(--ink-muted);">${escapeHtml(novel.id)}</span>
+            </div>
+
+            ${novel.koreanTitle ? `<div class="font-kr text-[11px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</div>` : ''}
+
+            <p class="text-xs leading-relaxed line-clamp-2 mt-1.5 mb-2" style="color: var(--ink-body);">
+              ${escapeHtml(novel.synopsis || '')}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-x-1 gap-y-1">
+              ${(novel.tags || []).map((tag) => {
+                const isSelected = state.view === 'search' && state.selectedTags.includes(tag);
+                return `<button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link ${isSelected ? 'active' : ''} text-[11px] cursor-pointer">#${escapeHtml(tag)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSearchView() {
+      const allTags = getAllTags();
+      const tagQ = state.tagSearchQuery.trim().toLowerCase();
+      const filteredTags = tagQ ? allTags.filter((t) => t.toLowerCase().includes(tagQ)) : allTags;
+
+      const onStyle = 'background: var(--accent); color: var(--accent-text);';
+      const offStyle = 'background: transparent; color: var(--ink-muted);';
+      document.getElementById('tagModeAndBtn').setAttribute('style', state.tagMatchMode === 'AND' ? onStyle : offStyle);
+      document.getElementById('tagModeOrBtn').setAttribute('style', state.tagMatchMode === 'OR' ? onStyle : offStyle);
+
+      const activeBar = document.getElementById('activeFiltersBar');
+      const activeList = document.getElementById('activeTagsList');
+      if (state.selectedTags.length > 0) {
+        activeBar.classList.remove('hidden');
+        activeList.innerHTML = state.selectedTags.map((tag) => `
+          <button type="button" data-action="toggle-search-tag" data-tag="${escapeHtml(tag)}" class="tag-link active text-[11px] inline-flex items-center gap-1 cursor-pointer">
+            <span>#${escapeHtml(tag)}</span><span>×</span>
+          </button>
+        `).join('');
+      } else {
+        activeBar.classList.add('hidden');
+      }
+
+      const cloud = document.getElementById('searchTagCloud');
+      cloud.innerHTML = filteredTags.length === 0
+        ? `<span class="text-xs" style="color: var(--ink-muted);">找不到包含「${escapeHtml(state.tagSearchQuery)}」的標籤</span>`
+        : filteredTags.map((tag) => {
+            const active = state.selectedTags.includes(tag);
+            return `<button type="button" data-action="toggle-search-tag" data-tag="${escapeHtml(tag)}" class="tag-link ${active ? 'active' : ''} text-[11px] cursor-pointer">#${escapeHtml(tag)}</button>`;
+          }).join('');
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const matched = NOVELS.filter((novel) => {
+        if (state.selectedTags.length > 0) {
+          const tags = novel.tags || [];
+          const ok = state.tagMatchMode === 'AND'
+            ? state.selectedTags.every((t) => tags.includes(t))
+            : state.selectedTags.some((t) => tags.includes(t));
+          if (!ok) return false;
+        }
+        if (q) {
+          const text = [novel.id, novel.title, novel.aliases, novel.koreanTitle, novel.synopsis, novel.genre, ...(novel.tags || [])].join(' ').toLowerCase();
+          if (!text.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('searchResultSummary').textContent = `共 ${matched.length} 本小說`;
+
+      const listEl = document.getElementById('searchResultsList');
+      const emptyEl = document.getElementById('searchEmptyState');
+      if (matched.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = matched.map(renderNovelRow).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderCatalogView() {
+      let list = NOVELS.filter((novel) => {
+        if (state.catalogGenre === 'ALL') return true;
+        return novel.genre === state.catalogGenre;
+      });
+
+      if (state.catalogSort === 'newest') list = [...list].reverse();
+      else if (state.catalogSort === 'title') list = [...list].sort((a, b) => a.title.localeCompare(b.title, 'zh-Hant'));
+
+      document.getElementById('catalogList').innerHTML = list.length === 0
+        ? `<div class="py-10 text-center text-xs" style="color: var(--ink-muted);">這個分類目前還沒有小說。</div>`
+        : list.map(renderNovelRow).join('');
+      lucide.createIcons();
+    }
+
+    function renderBookPage() {
+      const novel = NOVELS.find((n) => n.id === state.activeBookId);
+      if (!novel) { navigateTo('home'); return; }
+
+      const backLabels = { home: '返回首頁', search: '返回搜尋結果', catalog: '返回全場書單' };
+      document.getElementById('bookBackLabel').textContent = backLabels[state.prevView] || '返回';
+
+      document.getElementById('bookPageContent').innerHTML = `
+        <div class="flex flex-col items-center text-center pb-7 hairline-b">
+          <div class="w-40 h-56 rounded-md overflow-hidden cover-frame mb-5">
+            ${renderBookCover(novel, 'lg')}
+          </div>
+
+          <p class="text-[11px] tracking-widest mb-1.5" style="color: var(--ink-muted);">
+            ${escapeHtml(novel.id)} · ${escapeHtml(novel.genre)}
+          </p>
+          <h2 class="font-serif-zh text-lg sm:text-xl font-normal tracking-wider" style="color: var(--ink-title);">
+            ${escapeHtml(novel.title)}
+          </h2>
+          ${novel.koreanTitle ? `<p class="font-kr text-xs mt-1" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</p>` : ''}
+
+          <div class="mt-5">
+            <a href="${escapeHtml(novel.trialUrl)}" target="_blank" rel="noopener noreferrer" class="btn-flat-accent px-6 py-2 rounded-full text-xs tracking-[0.16em] inline-flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>試閱連結</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="py-7 hairline-b">
+          <h3 class="font-serif-zh text-xs tracking-[0.2em] mb-3" style="color: var(--ink-muted);">故事簡介</h3>
+          <p class="text-xs sm:text-[13px] leading-loose whitespace-pre-line" style="color: var(--ink-body);">
+            ${escapeHtml(novel.synopsis || '')}
+          </p>
+        </div>
+
+        <div class="pt-7 space-y-3">
+          <h3 class="font-serif-zh text-xs tracking-[0.2em]" style="color: var(--ink-muted);">標籤</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${(novel.tags || []).map((tag) => `
+              <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-xs cursor-pointer">#${escapeHtml(tag)}</button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function clearSearchFilters() {
+      state.searchQuery = '';
+      state.tagSearchQuery = '';
+      state.selectedTags = [];
+      document.getElementById('novelSearchInput').value = '';
+      document.getElementById('tagSearchInput').value = '';
+      document.getElementById('clearNovelSearchBtn').classList.add('hidden');
+      renderSearchView();
+    }
+
+    function bindEvents() {
+      document.getElementById('brandHomeBtn').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('menuToggleBtn').addEventListener('click', () => setMenuOpen(!state.menuOpen));
+
+      document.getElementById('carouselPrevBtn').addEventListener('click', () => { stepCarousel(-1); startCarouselAuto(); });
+      document.getElementById('carouselNextBtn').addEventListener('click', () => { stepCarousel(1); startCarouselAuto(); });
+
+      const wrapper = document.getElementById('carouselWrapper');
+      wrapper.addEventListener('mouseenter', stopCarouselAuto);
+      wrapper.addEventListener('mouseleave', startCarouselAuto);
+
+      const viewport = document.getElementById('carouselViewport');
+      viewport.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; stopCarouselAuto(); }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 40) stepCarousel(diff < 0 ? 1 : -1);
+        startCarouselAuto();
+      }, { passive: true });
+
+      const novelSearch = document.getElementById('novelSearchInput');
+      const clearSearchBtn = document.getElementById('clearNovelSearchBtn');
+      novelSearch.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderSearchView();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        novelSearch.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSearchView();
+      });
+
+      const tagSearch = document.getElementById('tagSearchInput');
+      tagSearch.addEventListener('input', (e) => { state.tagSearchQuery = e.target.value; renderSearchView(); });
+      tagSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const q = state.tagSearchQuery.trim().toLowerCase();
+          if (!q) return;
+          const match = getAllTags().find((t) => t.toLowerCase().includes(q));
+          if (match) {
+            if (!state.selectedTags.includes(match)) state.selectedTags.push(match);
+            state.tagSearchQuery = '';
+            tagSearch.value = '';
+            renderSearchView();
+            showToast(`已篩選 #${match}`);
+          } else {
+            showToast(`找不到「${state.tagSearchQuery.trim()}」`);
+          }
+        }
+      });
+
+      document.getElementById('tagModeAndBtn').addEventListener('click', () => { state.tagMatchMode = 'AND'; renderSearchView(); });
+      document.getElementById('tagModeOrBtn').addEventListener('click', () => { state.tagMatchMode = 'OR'; renderSearchView(); });
+      document.getElementById('clearAllFiltersBtn').addEventListener('click', clearSearchFilters);
+      document.getElementById('resetSearchEmptyBtn').addEventListener('click', clearSearchFilters);
+
+      document.querySelectorAll('.cat-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.catalogGenre = btn.dataset.cat;
+          document.querySelectorAll('.cat-filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderCatalogView();
+        });
+      });
+      document.getElementById('catalogSortSelect').addEventListener('change', (e) => { state.catalogSort = e.target.value; renderCatalogView(); });
+
+      document.getElementById('bookBackBtn').addEventListener('click', () => navigateTo(state.prevView || 'home'));
+
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) { navigateTo(navBtn.dataset.nav); return; }
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+
+        if (action === 'open-book') navigateTo('book', btn.dataset.id);
+        else if (action === 'carousel-goto') { state.carouselIndex = parseInt(btn.dataset.index, 10) || 0; updateCarouselPosition(); startCarouselAuto(); }
+        else if (action === 'jump-tag') {
+          state.selectedTags = [btn.dataset.tag];
+          state.searchQuery = '';
+          document.getElementById('novelSearchInput').value = '';
+          document.getElementById('clearNovelSearchBtn').classList.add('hidden');
+          navigateTo('search');
+        } else if (action === 'toggle-search-tag') {
+          const tag = btn.dataset.tag;
+          const idx = state.selectedTags.indexOf(tag);
+          if (idx >= 0) state.selectedTags.splice(idx, 1); else state.selectedTags.push(tag);
+          renderSearchView();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMenuOpen(false);
+      });
+    }
+
+    bindEvents();
+    navigateTo('home');
+  </script>
+</body>
+</html>
