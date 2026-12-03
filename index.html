@@ -158,9 +158,9 @@
 
   <!-- 頂部品牌標題區 -->
   <header>
-    <div class="max-w-xl mx-auto px-5 pt-11 pb-8 text-center">
+    <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-5 md:px-8 pt-11 pb-8 text-center">
       <button id="brandHomeBtn" type="button" class="inline-block text-center cursor-pointer focus:outline-none group">
-        <h1 class="font-serif-zh text-2xl sm:text-[26px] font-normal tracking-[0.34em] pl-[0.34em] transition-opacity group-hover:opacity-70" style="color: var(--ink-title);">
+        <h1 class="font-serif-zh text-2xl sm:text-[26px] md:text-[28px] font-normal tracking-[0.34em] pl-[0.34em] transition-opacity group-hover:opacity-70" style="color: var(--ink-title);">
           一杯拿鐵
         </h1>
         <p class="font-serif-en text-base sm:text-lg tracking-[0.22em] pl-[0.22em] mt-1.5" style="color: var(--ink-muted);">
@@ -169,15 +169,32 @@
       </button>
     </div>
 
-    <!-- 中央細線 MENU 列 -->
+    <!-- 中央細線導覽列（手機展開 MENU，電腦直接橫向排列） -->
     <nav class="hairline-t hairline-b" aria-label="主導覽選單">
-      <div class="max-w-xl mx-auto">
-        <button id="menuToggleBtn" type="button" class="w-full py-3 px-4 flex items-center justify-center gap-2 text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" aria-expanded="false" aria-controls="menuDrawer">
+      <div class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto md:px-8">
+        <!-- 手機版 MENU 切換 -->
+        <button id="menuToggleBtn" type="button" class="md:hidden w-full py-3 px-4 flex items-center justify-center gap-2 text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" aria-expanded="false" aria-controls="menuDrawer">
           <span>MENU</span>
           <i data-lucide="menu" class="w-3.5 h-3.5"></i>
         </button>
 
-        <div id="menuDrawer" class="menu-drawer">
+        <!-- 電腦版水平導覽 -->
+        <div class="hidden md:flex items-center justify-center gap-12 py-3.5">
+          <button type="button" class="desktop-nav-btn text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" data-nav="home">
+            首頁
+          </button>
+          <button type="button" class="desktop-nav-btn text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" data-nav="search">
+            搜尋小說
+          </button>
+          <button type="button" class="desktop-nav-btn text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" data-nav="catalog">
+            全場書單
+          </button>
+          <button type="button" class="desktop-nav-btn text-xs tracking-[0.24em] cursor-pointer transition-opacity hover:opacity-65" style="color: var(--ink-title);" data-nav="shop">
+            收藏全本
+          </button>
+        </div>
+
+        <div id="menuDrawer" class="menu-drawer md:hidden">
           <div class="flex flex-col text-center hairline-t">
             <button type="button" class="menu-item-btn py-3 text-xs tracking-[0.22em] cursor-pointer" data-nav="search">
               搜尋小說
@@ -194,7 +211,7 @@
     </nav>
   </header>
 
-  <main class="max-w-xl mx-auto px-5 py-9 sm:py-11">
+  <main class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-5 md:px-8 py-9 sm:py-11">
 
     <!-- ==================== 視圖 1：首頁（每日推薦 + 標籤找書） ==================== -->
     <section id="viewHome" class="space-y-11">
@@ -247,7 +264,7 @@
         <h2 class="font-serif-zh text-base font-normal tracking-[0.26em] pl-[0.26em] mt-0.5" style="color: var(--ink-title);">搜尋小說</h2>
       </div>
 
-      <div class="space-y-4 pb-6 hairline-b">
+      <div class="space-y-4 pb-6 hairline-b max-w-2xl mx-auto">
         <div class="relative">
           <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--ink-muted);"></i>
           <input id="novelSearchInput" type="text" placeholder="輸入書名或關鍵字" class="input-flat w-full pl-9 pr-8 py-2 rounded-lg text-xs" autocomplete="off">
@@ -277,7 +294,7 @@
       </div>
 
       <p id="searchResultSummary" class="text-[11px] tracking-wider" style="color: var(--ink-muted);"></p>
-      <div id="searchResultsList"></div>
+      <div id="searchResultsList" class="grid grid-cols-1 md:grid-cols-2 md:gap-x-10"></div>
       <div id="searchEmptyState" class="hidden py-10 text-center space-y-2.5">
         <p class="font-serif-zh text-sm" style="color: var(--ink-title);">找不到符合條件的小說</p>
         <p class="text-xs" style="color: var(--ink-muted);">試著換個關鍵字，或清除篩選條件。</p>
@@ -305,7 +322,7 @@
         </select>
       </div>
 
-      <div id="catalogList"></div>
+      <div id="catalogList" class="grid grid-cols-1 md:grid-cols-2 md:gap-x-10"></div>
     </section>
 
     <!-- ==================== 視圖 4：單本小說專屬頁面 ==================== -->
@@ -348,7 +365,7 @@
   </main>
 
   <!-- 極簡頁尾 -->
-  <footer class="max-w-xl mx-auto px-5 py-8 mt-6 hairline-t text-center">
+  <footer class="max-w-xl md:max-w-4xl lg:max-w-5xl mx-auto px-5 md:px-8 py-8 mt-6 hairline-t text-center">
     <p class="font-serif-zh text-xs tracking-[0.26em]" style="color: var(--ink-muted);">一杯拿鐵 · A Latte</p>
   </footer>
 
@@ -1292,6 +1309,11 @@
       document.querySelectorAll('.menu-item-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.nav === viewName);
       });
+      document.querySelectorAll('.desktop-nav-btn').forEach((btn) => {
+        const isActive = btn.dataset.nav === viewName;
+        btn.style.color = isActive ? 'var(--accent-dark)' : 'var(--ink-title)';
+        btn.style.fontWeight = isActive ? '500' : '400';
+      });
 
       if (viewName === 'home') {
         renderHome();
@@ -1337,25 +1359,27 @@
       if (state.carouselIndex >= featured.length) state.carouselIndex = 0;
 
       document.getElementById('carouselTrack').innerHTML = featured.map((novel) => `
-        <div class="carousel-slide px-9 sm:px-11">
-          <div class="flex flex-col items-center text-center max-w-md mx-auto">
-            <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="w-36 h-48 rounded-md overflow-hidden cover-frame cursor-pointer transition-opacity hover:opacity-90 focus:outline-none" aria-label="前往 ${escapeHtml(novel.title)} 頁面">
+        <div class="carousel-slide px-9 sm:px-12 md:px-16">
+          <div class="flex flex-col md:flex-row items-center md:items-center text-center md:text-left gap-4 md:gap-10 max-w-md md:max-w-3xl mx-auto">
+            <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="w-36 h-48 md:w-44 md:h-60 rounded-md overflow-hidden cover-frame shrink-0 cursor-pointer transition-opacity hover:opacity-90 focus:outline-none" aria-label="前往 ${escapeHtml(novel.title)} 頁面">
               ${renderBookCover(novel, 'lg')}
             </button>
 
-            <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="font-serif-zh text-base sm:text-lg font-normal tracking-wider mt-4 hover:underline cursor-pointer" style="color: var(--ink-title);">
-              ${escapeHtml(novel.title)}
-            </button>
-            ${novel.koreanTitle ? `<p class="font-kr text-[11px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</p>` : ''}
+            <div class="flex-1 min-w-0">
+              <button type="button" data-action="open-book" data-id="${escapeHtml(novel.id)}" class="font-serif-zh text-base sm:text-lg md:text-xl font-normal tracking-wider hover:underline cursor-pointer" style="color: var(--ink-title);">
+                ${escapeHtml(novel.title)}
+              </button>
+              ${novel.koreanTitle ? `<p class="font-kr text-[11px] md:text-xs mt-1" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</p>` : ''}
 
-            <p class="text-xs leading-relaxed line-clamp-2 mt-3 max-w-sm" style="color: var(--ink-body);">
-              ${escapeHtml(novel.synopsis)}
-            </p>
+              <p class="text-xs md:text-[13px] leading-relaxed line-clamp-2 md:line-clamp-3 mt-3" style="color: var(--ink-body);">
+                ${escapeHtml(novel.synopsis)}
+              </p>
 
-            <div class="flex flex-wrap justify-center gap-1 mt-3">
-              ${(novel.tags || []).slice(0, 4).map((tag) => `
-                <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-[11px] cursor-pointer">#${escapeHtml(tag)}</button>
-              `).join('')}
+              <div class="flex flex-wrap justify-center md:justify-start gap-1 mt-3.5">
+                ${(novel.tags || []).slice(0, 4).map((tag) => `
+                  <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-[11px] cursor-pointer">#${escapeHtml(tag)}</button>
+                `).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -1520,40 +1544,45 @@
       document.getElementById('bookBackLabel').textContent = backLabels[state.prevView] || '返回';
 
       document.getElementById('bookPageContent').innerHTML = `
-        <div class="flex flex-col items-center text-center pb-7 hairline-b">
-          <div class="w-40 h-56 rounded-md overflow-hidden cover-frame mb-5">
-            ${renderBookCover(novel, 'lg')}
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-10 max-w-4xl mx-auto">
+          <div class="flex flex-col items-center shrink-0">
+            <div class="w-40 h-56 md:w-48 md:h-64 rounded-md overflow-hidden cover-frame">
+              ${renderBookCover(novel, 'lg')}
+            </div>
+            <div class="mt-5">
+              <a href="${escapeHtml(novel.trialUrl)}" target="_blank" rel="noopener noreferrer" class="btn-flat-accent px-6 py-2 rounded-full text-xs tracking-[0.16em] inline-flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>試閱連結</span>
+              </a>
+            </div>
           </div>
 
-          <p class="text-[11px] tracking-widest mb-1.5" style="color: var(--ink-muted);">
-            ${escapeHtml(novel.id)} · ${escapeHtml(novel.genre)}
-          </p>
-          <h2 class="font-serif-zh text-lg sm:text-xl font-normal tracking-wider" style="color: var(--ink-title);">
-            ${escapeHtml(novel.title)}
-          </h2>
-          ${novel.koreanTitle ? `<p class="font-kr text-xs mt-1" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</p>` : ''}
+          <div class="flex-1 min-w-0 w-full">
+            <div class="text-center md:text-left pb-6 hairline-b">
+              <p class="text-[11px] tracking-widest mb-1.5" style="color: var(--ink-muted);">
+                ${escapeHtml(novel.id)} · ${escapeHtml(novel.genre)}
+              </p>
+              <h2 class="font-serif-zh text-lg sm:text-xl md:text-2xl font-normal tracking-wider" style="color: var(--ink-title);">
+                ${escapeHtml(novel.title)}
+              </h2>
+              ${novel.koreanTitle ? `<p class="font-kr text-xs mt-1.5" style="color: var(--ink-muted);">${escapeHtml(novel.koreanTitle)}</p>` : ''}
+            </div>
 
-          <div class="mt-5">
-            <a href="${escapeHtml(novel.trialUrl)}" target="_blank" rel="noopener noreferrer" class="btn-flat-accent px-6 py-2 rounded-full text-xs tracking-[0.16em] inline-flex items-center gap-1.5">
-              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-              <span>試閱連結</span>
-            </a>
-          </div>
-        </div>
+            <div class="py-6 hairline-b">
+              <h3 class="font-serif-zh text-xs tracking-[0.2em] mb-3" style="color: var(--ink-muted);">故事簡介</h3>
+              <p class="text-xs sm:text-[13px] leading-loose whitespace-pre-line" style="color: var(--ink-body);">
+                ${escapeHtml(novel.synopsis || '')}
+              </p>
+            </div>
 
-        <div class="py-7 hairline-b">
-          <h3 class="font-serif-zh text-xs tracking-[0.2em] mb-3" style="color: var(--ink-muted);">故事簡介</h3>
-          <p class="text-xs sm:text-[13px] leading-loose whitespace-pre-line" style="color: var(--ink-body);">
-            ${escapeHtml(novel.synopsis || '')}
-          </p>
-        </div>
-
-        <div class="pt-7 space-y-3">
-          <h3 class="font-serif-zh text-xs tracking-[0.2em]" style="color: var(--ink-muted);">標籤</h3>
-          <div class="flex flex-wrap gap-1.5">
-            ${(novel.tags || []).map((tag) => `
-              <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-xs cursor-pointer">#${escapeHtml(tag)}</button>
-            `).join('')}
+            <div class="pt-6 space-y-3">
+              <h3 class="font-serif-zh text-xs tracking-[0.2em]" style="color: var(--ink-muted);">標籤</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${(novel.tags || []).map((tag) => `
+                  <button type="button" data-action="jump-tag" data-tag="${escapeHtml(tag)}" class="tag-link text-xs cursor-pointer">#${escapeHtml(tag)}</button>
+                `).join('')}
+              </div>
+            </div>
           </div>
         </div>
       `;
