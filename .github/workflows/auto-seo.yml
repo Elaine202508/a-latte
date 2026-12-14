@@ -1,0 +1,41 @@
+name: Auto Generate SEO Pages & Sitemap
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'index.html'
+      - 'scripts/generate_seo.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate book pages and sitemap
+        run: python3 scripts/generate_seo.py
+
+      - name: Commit and push generated SEO files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books/ sitemap.xml robots.txt
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "Auto-update SEO book pages and sitemap [skip ci]"
+            git push
+          else
+            echo "No SEO changes to commit."
+          fi
