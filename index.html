@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一杯拿鐵 A Latte</title>
+  <title>一杯拿鐵 A Latte｜韓國言情奇幻小說繁中精校書單與免費試閱</title>
+  <!-- Google Search Console 驗證碼請貼在這一行下方 -->
+  <meta name="description" content="一杯拿鐵 A Latte — 精選韓國言情與奇幻小說繁體中文在地化精校書單，收錄故事簡介、韓文原名、作者索引、標籤搜尋與免費試閱連結。">
+  <meta name="keywords" content="一杯拿鐵, A Latte, 韓國小說, 韓漫原著, 歐風奇幻, 現代言情, 繁中精校, 免費試閱">
+  <link rel="canonical" href="https://elaine202508.github.io/a-latte/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="一杯拿鐵 A Latte">
+  <meta property="og:title" content="一杯拿鐵 A Latte｜韓國言情奇幻小說繁中精校書單與免費試閱">
+  <meta property="og:description" content="精選韓國言情與奇幻小說繁體中文在地化精校書單，提供免費試閱、故事簡介、作者分類與標籤搜尋。">
+  <meta property="og:url" content="https://elaine202508.github.io/a-latte/">
+  <meta property="og:image" content="https://elaine202508.github.io/a-latte/covers/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"一杯拿鐵 A Latte","url":"https://elaine202508.github.io/a-latte/","inLanguage":"zh-Hant","description":"精選韓國言情與奇幻小說繁體中文在地化精校書單與免費試閱"}</script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -2404,7 +2416,121 @@
     }
 
     bindEvents();
-    navigateTo('home');
+    function handleHashRoute() {
+      const raw = (window.location.hash || '').replace(/^#/, '');
+      if (!raw || raw === 'home') { navigateTo('home'); return; }
+      if (raw === 'search' || raw === 'catalog' || raw === 'store') { navigateTo(raw); return; }
+      if (raw.startsWith('author=')) {
+        navigateTo('author', decodeURIComponent(raw.slice(7)));
+        return;
+      }
+      if (raw.startsWith('tag=')) {
+        state.selectedTags = [decodeURIComponent(raw.slice(4))];
+        state.searchQuery = '';
+        const inp = document.getElementById('novelSearchInput');
+        if (inp) inp.value = '';
+        const clr = document.getElementById('clearNovelSearchBtn');
+        if (clr) clr.classList.add('hidden');
+        navigateTo('search');
+        return;
+      }
+      if (raw.startsWith('book=')) {
+        navigateTo('book', decodeURIComponent(raw.slice(5)));
+        return;
+      }
+      navigateTo('home');
+    }
+
+    window.addEventListener('hashchange', handleHashRoute);
+    handleHashRoute();
   </script>
+
+  <!-- SEO_STATIC_INDEX_START -->
+  <nav aria-label="全站書目靜態索引" class="sr-only">
+    <h2>一杯拿鐵 A Latte 完整書目索引</h2>
+    <ul>
+      <li><a href="books/001.html">001 哭吧，祈求也沒關係（울어 봐, 빌어도 좋고） - 솔체</a></li>
+      <li><a href="books/002.html">002 這場婚姻注定凋零（이 결혼은 어차피 망하게 되어 있다） - 김차차</a></li>
+      <li><a href="books/003.html">003 我的誘人女僕（마이 페어 메이드） - 솔체</a></li>
+      <li><a href="books/004.html">004 巴斯蒂安（바스티안） - 솔체</a></li>
+      <li><a href="books/005.html">005 向我乞求（내게 빌어봐） - 리베냐</a></li>
+      <li><a href="books/006.html">006 穿進黑暗小說照顧丈夫（피폐 소설 속 남편을 보살펴 주었다） - 해꽃</a></li>
+      <li><a href="books/007.html">007 摯愛卻想殺死的你（사랑하는, 죽이고픈） - 리베냐</a></li>
+      <li><a href="books/008.html">008 假懷孕後丈夫回來了（임신한 척했는데 남편이 돌아왔다） - 별별토</a></li>
+      <li><a href="books/009.html">009 五月花園（오월의 정원에서） - 서담연</a></li>
+      <li><a href="books/010.html">010 傲慢的肖像（교만의 초상） - 달슬</a></li>
+      <li><a href="books/011.html">011 願你忘記我（그대 나를 잊으소서） - 리베냐</a></li>
+      <li><a href="books/012.html">012 破碎也無所謂（망가져도 상관없었다） - 홍시안</a></li>
+      <li><a href="books/013.html">013 傲慢與偽善（오만과 독선） - 백목란</a></li>
+      <li><a href="books/014.html">014 請不要向小姑復仇（시누이에게는 복수하지 마세요） - 파란타조</a></li>
+      <li><a href="books/015.html">015 兩個丈夫的婚約（두 남편과의 결혼계약） - 금은하</a></li>
+      <li><a href="books/016.html">016 野蠻的求婚（야만의 청혼） - 이윤아</a></li>
+      <li><a href="books/017.html">017 特務惹上瘋狗（메리 사이코） - 건어물녀</a></li>
+      <li><a href="books/018.html">018 辦公室內請保持肅靜（사내에서는 정숙할 것） - 김차차</a></li>
+      <li><a href="books/019.html">019 問題王子（문제적 왕자님） - 솔체</a></li>
+      <li><a href="books/020.html">020 試著改變故事類型吧！（장르를 바꿔보도록 하겠습니다） - KEN</a></li>
+      <li><a href="books/021.html">021 只為尋求丈夫支持（남편을 내 편으로 만드는 방법） - 냥이와향신료</a></li>
+      <li><a href="books/022.html">022 我好像拔了獅子的鬃毛（사자의 코털을 건드린 것 같아요） - 해화</a></li>
+      <li><a href="books/023.html">023 夜夜擁抱假公女的人（가짜 공녀를 밤마다 안는 이는） - 동그람이</a></li>
+      <li><a href="books/024.html">024 穿越成怪談般的惡女（빙의했더니 괴담이 돼 버렸다） - 설탕후루</a></li>
+      <li><a href="books/025.html">025 惡女重生（악녀는 두 번 산다） - 한민트</a></li>
+      <li><a href="books/026.html">026 其實我才是真正的千金（사실은 내가 진짜였다） - 삼월</a></li>
+      <li><a href="books/027.html">027 當個惡女輕鬆又愉快（악녀라서 편하고 좋은데요?） - 망고킴</a></li>
+      <li><a href="books/028.html">028 穿越者的專屬特權（빙의자를 위한 특혜） - 이린비</a></li>
+      <li><a href="books/029.html">029 默許侵占（품격을 배반한다） - 김빠</a></li>
+      <li><a href="books/030.html">030 救援方程式（구원 방정식） - 보엠1800</a></li>
+      <li><a href="books/031.html">031 社內相親（사내 맞선） - 해화</a></li>
+      <li><a href="books/032.html">032 成為我筆下男主角的妻子（내 남자 주인공의 아내가 되었다） - 겨울잎</a></li>
+      <li><a href="books/033.html">033 無法親近的千金（접근 불가 레이디） - 킨</a></li>
+      <li><a href="books/034.html">034 爸爸，請和我結婚（악당의 아빠를 꼬셔라） - 달슬</a></li>
+      <li><a href="books/035.html">035 是誰偷走了皇后（황후를 훔친 이는 누구인가） - 이지혜</a></li>
+      <li><a href="books/036.html">036 怪物領主是美男（남편이 미모를 숨김） - 정연</a></li>
+      <li><a href="books/037.html">037 所以我和廢太子結婚了（그래서 나는 폐태자와 결혼했다） - 에클레어</a></li>
+      <li><a href="books/038.html">038 溫德柏格（윈드버그） - 이유월</a></li>
+      <li><a href="books/039.html">039 以為完結的劇本竟然變了調（엔딩인 줄 알고 돌아왔더니 장르가 바뀜） - 윤소솜</a></li>
+      <li><a href="books/040.html">040 我與惡魔的終身契約（그냥 악역으로 살겠습니다） - 김다함</a></li>
+      <li><a href="books/041.html">041 代價是你們的一切（대가는 너희의 모든 것） - 고네스</a></li>
+      <li><a href="books/042.html">042 夫家對我太執著（시월드가 내게 집착한다） - 한윤설</a></li>
+      <li><a href="books/043.html">043 彭德爾頓小姐（미스 펜들턴） - 유혜민</a></li>
+      <li><a href="books/044.html">044 只需要公爵的孩子（공작님의 아이만 필요합니다） - 백단</a></li>
+      <li><a href="books/045.html">045 貌似我的孩子（날 닮은 아이） - 플아다</a></li>
+      <li><a href="books/046.html">046 死亡夜未眠（죽음은 잠 못 이루고） - 인식론</a></li>
+      <li><a href="books/047.html">047 屬於你的萊恩（당신의 라이언） - 백설홍</a></li>
+      <li><a href="books/048.html">048 以救贖之名的殘酷（구원, 그 잔혹함에 대하여） - 한보연</a></li>
+      <li><a href="books/049.html">049 丈夫小偷（남편 도둑） - 알파타르트</a></li>
+      <li><a href="books/050.html">050 隱藏實力享受平靜生活的女僕（힘을 숨기고 즐기는 평화로운 하녀 생활） - 박귀리</a></li>
+      <li><a href="books/051.html">051 試著逃離我（달아나 봐, 내게서） - 성혜림</a></li>
+      <li><a href="books/052.html">052 順從你的孕望（순종적 임신） - 금단</a></li>
+      <li><a href="books/053.html">053 我曾目睹一場戲劇（나는 한 편의 극을 보았다） - 전유정</a></li>
+      <li><a href="books/054.html">054 艾莉卡 - 當朋友對我過度執著時（에리카 - 친구가 내게 집착할 때） - 제늬</a></li>
+      <li><a href="books/055.html">055 成為祭品吧（제물이 될지어다） - 춈춈</a></li>
+      <li><a href="books/056.html">056 愛的證明（러브프루프/Loveproof） - 서단</a></li>
+      <li><a href="books/057.html">057 粗曠的溫柔（거친 다정함） - 이윤정</a></li>
+      <li><a href="books/058.html">058 夜行（야행(夜行)） - 춈춈</a></li>
+      <li><a href="books/059.html">059 Nectar（넥타르/Nectar） - 서단</a></li>
+      <li><a href="books/060.html">060 傑佩托人偶工坊的女巫（제페토 인형 공방에는 마녀가 산다） - 이초원</a></li>
+      <li><a href="books/061.html">061 只是契約婚姻而已（계약 결혼일 뿐이었다） - 달슬</a></li>
+      <li><a href="books/062.html">062 莫名養了小黑龍（흑막 용을 키우게 되었다） - 달슬</a></li>
+      <li><a href="books/063.html">063 你是我的惡魔（나의 그대는 악마） - 김빠</a></li>
+      <li><a href="books/064.html">064 等待春天的宅邸（저택은 봄을 기다린다） - 이보라</a></li>
+      <li><a href="books/065.html">065 觸電的日常（찌르르, 일상） - 우지혜</a></li>
+      <li><a href="books/066.html">066 崩塌的日常（와르르, 일상） - 우지혜</a></li>
+      <li><a href="books/067.html">067 以為只是普通的穿越（흔한 빙의물인 줄 알았다） - 레몬개구리</a></li>
+      <li><a href="books/068.html">068 那條惡龍為何而活（그 악룡은 무엇을 위해 사는가） - 레몬개구리</a></li>
+      <li><a href="books/069.html">069 夜色書香（역사는 도서관에서） - 설이수</a></li>
+      <li><a href="books/070.html">070 莉莉葉塔的歸來（릴리에타의 귀환） - 은소로</a></li>
+      <li><a href="books/071.html">071 他沒有愛上我（그는 나에게 반하지 않았다） - 피오렌티</a></li>
+      <li><a href="books/072.html">072 吞噬野獸之花（꽃이 삼킨 짐승） - 백묘</a></li>
+      <li><a href="books/073.html">073 向丈夫隱瞞身份（남편에게 정체를 숨김） - 차소희</a></li>
+      <li><a href="books/074.html">074 與皇帝秘密戀愛中，但我卻不知道（황제와 비밀 연애 중인데 나는 그걸 몰라） - 베킷</a></li>
+      <li><a href="books/075.html">075 長生之樹（여러 해를 사는 나무여） - 디키탈리스</a></li>
+      <li><a href="books/076.html">076 被困在我家的男主們（우리 집에 갇혀버린 남주들） - 김지아</a></li>
+      <li><a href="books/077.html">077 伯爵家的神秘侍女（백작가의 비밀스런 시녀님） - 백주아</a></li>
+      <li><a href="books/078.html">078 露西亞：公爵攻略計畫（루시아） - 하늘가리기</a></li>
+      <li><a href="books/079.html">079 時節緣愛（시절연애） - 마셰리</a></li>
+      <li><a href="books/080.html">080 錦繡別曲（금수별곡） - 마셰리</a></li>
+    </ul>
+  </nav>
+  <!-- SEO_STATIC_INDEX_END -->
 </body>
 </html>

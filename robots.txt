@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elaine202508.github.io/a-latte/sitemap.xml
